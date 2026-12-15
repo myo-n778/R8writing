@@ -13,10 +13,10 @@ main[data-wf-view] {
 .wf-heading h1 {letter-spacing:0;line-height:1.2;margin:0}
 #wf-nav,#wf-board,#wf-review {letter-spacing:0}
 #wf-nav {gap:6px}
-#wf-nav button,.wf-tools,#wf-board button,#wf-review button {touch-action:manipulation}
-#wf-nav button,.wf-tools {font-weight:700;font-size:15px;color:var(--wf-muted);padding:8px 12px;border-radius:7px;min-height:41px}
-#wf-nav button[data-view="classic"],#wf-nav button[data-view="return"],.wf-tools {border:1px solid var(--wf-hair);color:var(--wf-tint)}
-#wf-nav button[aria-current],#wf-nav button:hover,.wf-tools:hover {background:var(--accent-soft);color:var(--wf-tint)}
+#wf-nav>button,.wf-tools,#wf-board button,#wf-review button {touch-action:manipulation}
+#wf-nav>button,.wf-tools {font-weight:700;font-size:15px;color:var(--wf-muted);padding:8px 12px;border-radius:7px;min-height:41px}
+#wf-nav>button[data-view="classic"],#wf-nav>button[data-view="return"],.wf-tools {border:1px solid var(--wf-hair);color:var(--wf-tint)}
+#wf-nav>button[aria-current],#wf-nav>button:hover,.wf-tools:hover {background:var(--accent-soft);color:var(--wf-tint)}
 main[data-wf-view] :is(#wf-nav,#wf-board,#wf-review) [hidden],#wf-board[hidden],#wf-review:not([open]) {display:none!important}
 main[data-wf-view] :is(button,input,select):focus-visible {outline:3px solid var(--wf-tint);outline-offset:3px}
 main[data-wf-view] header {gap:12px}
@@ -198,7 +198,7 @@ body:has(#wf-review[open]) {overflow:hidden}
  .wf-heading {gap:9px}
  .wf-heading h1 {font-size:29px}
  #wf-nav {gap:3px;justify-content:space-between;flex:1 1 100%}
- #wf-nav button,.wf-tools {padding:6px 8px;font-size:14px}
+ #wf-nav>button,.wf-tools {padding:6px 8px;font-size:14px}
  .wf-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .wf-tile {padding:10px;min-height:148px}
  .wf-num {font-size:1.03em;gap:5px;padding-right:30px}
@@ -243,6 +243,94 @@ body:has(#wf-review[open]) {overflow:hidden}
 @media(max-width:360px) {
  .wf-grid {grid-template-columns:minmax(0,1fr)}
  .wf-heading h1 {font-size:22px}
- #wf-nav button {font-size:12px}
+ #wf-nav>button {font-size:12px}
 }
+/* Only the palette moves to the heading during sign-in. */
+#theme-btn {white-space:nowrap;min-height:40px}
+#theme-btn .fa-palette {margin-right:3px}
+#theme-menu {max-height:min(64vh,410px);overflow:auto;overscroll-behavior:contain}
+#theme-menu .theme-option {min-height:38px;font-size:12px}
+#theme-menu #theme-white {grid-column:1/-1;font-size:14px;justify-content:center}
+#theme-white .theme-swatch {background:linear-gradient(135deg,#fff 55%,#00796e 55%);border-color:#9fb8c9;box-shadow:none}
+
+/* White classroom palette: paper, navy ink and teal actions. */
+body.white-mode {
+  --line:#cbd7e1;
+  --ink:#10223b;
+  --muted:#495e72;
+  --active:#00685e;
+  --accent-soft:#e2f7f6;
+  --accent-line:#97cec8;
+  --field-line:#91a9bf;
+  color-scheme:light;
+}
+.white-mode main[data-wf-view] {
+  --wf-muted:var(--muted);
+  --wf-tint:var(--active);
+  --wf-hair:var(--line);
+  --wf-night:#fff;
+}
+.white-mode .glass {box-shadow:none;backdrop-filter:none}
+.white-mode .chip {color:var(--active)}
+.white-mode .input-compact,.white-mode main :is(select,textarea),.white-mode #wf-board input:not([type=checkbox]),.white-mode #wf-sort {color:var(--ink);background:#fff;border-color:var(--field-line)}
+.white-mode .eval-badge {flex:none}
+.white-mode :is(input,textarea)::placeholder {color:#5b7085;opacity:1}
+.white-mode main :is(input,select,textarea):focus {border-color:var(--accent)}
+.white-mode main textarea:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.white-mode main input[type=checkbox] {accent-color:var(--accent)}
+.white-mode main[data-wf-view=login] #profile-edit>span,.white-mode .wf-metrics b {color:var(--ink)}
+.white-mode main[data-wf-view=login] #profile-storage-warning {color:var(--muted)}
+.white-mode #theme-menu,.white-mode #limit-status {background:#fff;border-color:var(--line);box-shadow:0 8px 26px #10223b26}
+.white-mode :is(.font-size-control button,.theme-option) {background:#f7fafc;color:var(--ink);border-color:var(--line)}
+.white-mode :is(.theme-option,.chip,.font-size-control button):hover {border-color:var(--accent);color:var(--active);background:var(--accent-soft)}
+.white-mode .theme-swatch {box-shadow:none;border-color:var(--field-line)}
+.white-mode .font-size-control button.active,.white-mode .theme-option.active,
+.white-mode main #save-profile-btn,.white-mode #feedback-btn,
+.white-mode #wf-period button[aria-pressed=true],.white-mode #wf-board .wf-primary,
+.white-mode #wf-number-form button:hover,.white-mode .wf-shortcuts button:hover {
+  background:var(--accent);border-color:var(--accent);color:white;
+}
+.white-mode main #save-profile-btn:hover,.white-mode #feedback-btn:hover,
+.white-mode .wf-pinned:hover .wf-primary {background:var(--active)}
+.white-mode #announcement-box {background:#fffbf1!important;border-color:#e2bd79!important;color:#624012!important}
+.white-mode #wf-number[aria-invalid=true] {border-color:#b1253f!important}
+.white-mode #wf-error:not(:empty) {color:#a2283c}
+.white-mode .wf-pinned {background:var(--accent-soft);border:0}
+.white-mode .wf-pinned .wf-art {padding-right:22px;border-right:1px solid var(--accent-line);background-origin:content-box;background-clip:content-box;box-sizing:content-box}
+.white-mode .wf-season-name em {color:var(--active);background:#d4f4ef}
+.white-mode .wf-metrics meter::-webkit-meter-bar {background:#dce7ed}
+.white-mode .wf-metrics meter::-webkit-meter-optimum-value {background:var(--accent)}
+.white-mode .wf-tile {color:var(--ink);border-width:1px;border-color:#aec4da}
+.white-mode .wf-trail {opacity:1;color:var(--muted);border-color:#dce5ef}
+.white-mode .wf-r4 {color:#603c02;border-color:#d99a0f;background:linear-gradient(120deg,#fff9cf,#ffda66)}
+.white-mode .wf-r3 {color:#694308;border-color:#d2a339;background:linear-gradient(120deg,#fffef5,#fff0c3)}
+.white-mode .wf-r2 {background:#f2f9ff;border-color:#66a6d7}
+.white-mode .wf-r2 .wf-rank {color:#115e9d}
+.white-mode .wf-r1 {background:#faf7ff;border-color:#a48bcd}
+.white-mode .wf-r1 .wf-rank {color:#69459b}
+.white-mode .wf-todo {background:#fff;border:2px solid #de5265}
+.white-mode .wf-todo.wf-r0 {background:#fff5f6}
+.white-mode .wf-todo :is(.wf-num,.wf-trail,.wf-rank) {color:#a2283c}
+.white-mode .wf-tile:is(.wf-r4,.wf-r3) .wf-trail {color:inherit;border-color:#bd8f48}
+.white-mode .wf-tile:hover {outline-color:var(--accent)}
+
+/* The original editor and history also use dark utility colors. */
+.white-mode :where([class*="bg-slate-950"],[class*="bg-white/"]) {background-color:#f4f8fc}
+.white-mode :where([class*="border-slate-"],[class*="border-white/"]) {border-color:var(--line)}
+.white-mode :is(.text-slate-100,.text-slate-200,.text-white) {color:var(--ink)}
+.white-mode :is(.text-slate-300,.text-slate-400,.text-slate-500,[class*="text-white/"],.admin-status-missing) {color:var(--muted)}
+.white-mode :is([class*="text-cyan-"],.admin-status-eval,.eval-badge) {color:var(--active)}
+.white-mode :is([class*="border-cyan-"],[class*="border-lime-"]) {border-color:var(--accent-line)}
+.white-mode :is([class*="text-emerald-"],[class*="text-lime-"],.criterion-ok) {color:#10603f}
+.white-mode :is([class*="text-amber-"],[class*="text-orange-"],.criterion-mid,.admin-status-record,.eval-stars,.credit-glow-amber) {color:#814500}
+.white-mode :is([class*="text-rose-"],.criterion-ng) {color:#9d2338}
+.white-mode :is([class*="text-indigo-"],[class*="text-violet-"]) {color:#594493}
+.white-mode .problem-card,.white-mode .admin-cell-button {background:white;border-color:var(--line)}
+.white-mode :is(.problem-card:hover,.problem-card.active,.admin-cell-button:hover) {background:var(--accent-soft);border-color:var(--accent)}
+.white-mode .admin-table :is(th,td) {background:#fff;border-color:var(--line)}
+.white-mode .admin-table th {background:#edf5f9}
+.white-mode .working-neon-message {animation:none;box-shadow:none;text-shadow:none;background:var(--accent-soft);color:var(--active);border-color:var(--accent-line)}
+.white-mode footer {background:none;border-color:var(--line)}
+.white-mode .copyright-text {opacity:1}
+.white-mode :is(.credit-glow-primary,.credit-glow-amber) {text-shadow:none}
 @media print {#wf-nav,#wf-board,#wf-review,.wf-tools {display:none!important}}

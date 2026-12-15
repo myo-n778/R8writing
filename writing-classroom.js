@@ -3,7 +3,7 @@
   'use strict';
   const css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = new URL('writing-classroom.css?v=20261215-1', document.currentScript.src).href;
+  css.href = new URL('writing-classroom.css?v=20261216-1', document.currentScript.src).href;
   css.addEventListener('load', mount, {once:true});
   document.head.append(css);
 
@@ -42,7 +42,17 @@
     heading.parentElement.classList.add('wf-heading');
     heading.after(nav);
     toolbar.classList.add('wf-toolbar');
-    el('sync-btn').parentElement.parentElement.classList.add('wf-update');
+    const themePicker = el('theme-picker');
+    const update = themePicker.parentElement;
+    update.classList.add('wf-update');
+    el('theme-btn').title = '配色を変更';
+    el('theme-btn').setAttribute('aria-controls','theme-menu');
+    // An older cached page can still load this shared script.
+    const whiteOption = el('theme-white');
+    if (whiteOption) {
+      whiteOption.hidden = false;
+      if (currentThemeMode() === 'modeWhite') applyTheme('modeWhite');
+    }
     const settings = document.createElement('button');
     settings.type = 'button';
     settings.className = 'chip wf-tools';
@@ -130,7 +140,9 @@
       main.dataset.wfView = view;
       save.textContent = view === 'classic' ? originalSave : 'ログイン（SAVE）';
       board.hidden = !isBoard();
-      for (const button of nav.children) {
+      const themeHost = view === 'login' ? nav : update;
+      if (themePicker.parentElement !== themeHost) themeHost.append(themePicker);
+      for (const button of nav.querySelectorAll('button[data-view]')) {
         const to = button.dataset.view;
         button.hidden = view === 'classic' ? to !== 'return' : to === 'return' || (!owner && to !== 'classic');
         if (to === view) button.setAttribute('aria-current','page');
