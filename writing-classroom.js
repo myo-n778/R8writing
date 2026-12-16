@@ -3,7 +3,7 @@
   'use strict';
   const css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = new URL('writing-classroom.css?v=20261216-1', document.currentScript.src).href;
+  css.href = new URL('writing-classroom.css?v=20261216-2', document.currentScript.src).href;
   css.addEventListener('load', mount, {once:true});
   document.head.append(css);
 
@@ -121,6 +121,48 @@
     review.setAttribute('aria-labelledby','wf-review-title');
     main.append(review);
 
+    // Share one control between the editor and the review without rebuilding the answer or feedback.
+    const resultHead = document.createElement('div');
+    resultHead.className = 'wf-result-head';
+    resultHead.innerHTML = '<h2>フィードバック</h2>';
+    el('feedback-panel').prepend(resultHead);
+    const reader = document.createElement('div');
+    reader.className = 'wf-reader';
+    reader.setAttribute('role','group');
+    reader.setAttribute('aria-label','回答とフィードバックの文字サイズ');
+    reader.innerHTML = `
+      <span>文字サイズ</span>
+      <button type="button" aria-label="文字を小さく" title="文字を小さく">−</button>
+      <output aria-live="polite"></output>
+      <button type="button" aria-label="文字を大きく" title="文字を大きく">+</button>`;
+    resultHead.append(reader);
+    const [smaller,larger] = reader.querySelectorAll('button');
+    const sizeKey = 'writing-result-font-size';
+    const baseSizes = {small:16,standard:20,large:22,xlarge:26};
+    const storedSize = Number(preferenceStorage.getItem(sizeKey));
+    const baseSize = () => baseSizes[document.querySelector('#font-size-control .active')?.dataset.fontSize] || 20;
+    let readingSize = Number.isInteger(storedSize) && storedSize%2===0 && storedSize>=16 && storedSize<=28 ? storedSize : baseSize();
+    function refreshSize() {
+      main.style.setProperty('--wf-reading',readingSize+'px');
+      reader.querySelector('output').textContent = readingSize+'px';
+      smaller.disabled = readingSize<=16;
+      larger.disabled = readingSize>=28;
+    }
+    function stepSize(delta) {
+      readingSize = Math.min(28,Math.max(16,readingSize+delta));
+      preferenceStorage.setItem(sizeKey,String(readingSize));
+      refreshSize();
+    }
+    smaller.onclick = () => stepSize(-2);
+    larger.onclick = () => stepSize(2);
+    el('font-size-control').addEventListener('click',e => {
+      if (!e.target.closest('[data-font-size]')) return;
+      preferenceStorage.removeItem(sizeKey);
+      readingSize = baseSize();
+      refreshSize();
+    });
+    refreshSize();
+
     function resetNotice() {
       el('wf-error').textContent = '';
       el('wf-number').removeAttribute('aria-invalid');
@@ -131,6 +173,7 @@
     function clearReview() {
       reviewKey = null;
       if (review.open) review.close();
+      if (reader.parentNode !== resultHead) resultHead.append(reader);
       review.replaceChildren();
     }
     function display(view) {
@@ -420,12 +463,12 @@
         </div>
         <div class="wf-review-content">
           <div tabindex="0" class="wf-mine">
-            ${section('問題',item.prompt || t.p.prompt)}
             ${section('自分の回答　'+attemptLabel(index),item.answer || '回答本文がありません。','wf-original')}
+            ${section('問題',item.prompt || t.p.prompt)}
             ${!impression && criteria ? `<section><h3>理解の整理</h3><dl>${criteria}</dl></section>` : ''}
           </div>
           <div tabindex="0" class="wf-verdict">
-            <h2>フィードバック ${impression?'':`<b>${esc(grade)}</b> ${stars(ranks.indexOf(grade))}`}</h2>
+            <h2>フィードバック ${impression?'':`<span class="wf-grade"><b>${esc(grade)}</b> ${stars(ranks.indexOf(grade))}</span>`}</h2>
             <p class="tex-content">${esc(f.overall)}</p>
             ${section('良い点',f.good)}${section('直すと良い点',f.improve)}
             ${section('書くときのポイント',f.next)}${section('重要ポイント',f.keyPoint)}
@@ -436,6 +479,7 @@
             ${section('今回覚えること',String(f.remember || '').split(/[／/]/).join('\n'))}
           </div>
         </div>`;
+      review.querySelector('.wf-attempts').after(reader);
       if (typeof renderTexIn === 'function') renderTexIn(review);
       if (!review.open) review.showModal();
       if (rows.length>1) review.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
@@ -452,8 +496,7 @@
     review.addEventListener('cancel',() => { reviewKey=null; });
     review.addEventListener('close',() => {
       if (!review.open) {
-        reviewKey=null;
-        review.replaceChildren();
+        clearReview();
         if (isBoard()) focusButton?.focus({preventScroll:true});
       }
     });
