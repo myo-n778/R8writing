@@ -85,6 +85,7 @@ main[data-wf-view=editor] #wf-nav [data-view="board"]:after {content:"に戻る"
 .wf-pinned small {display:block;margin-top:5px;font-size:.94em;color:var(--wf-muted)}
 .wf-primary {border-radius:7px;margin-left:auto;font-size:1.05em;font-weight:800;padding:12px 20px;text-align:center;white-space:nowrap}
 .wf-art {display:block;width:62px;aspect-ratio:1;background:url(writing-weather.png) no-repeat;background-size:400% 300%;flex:none}
+.wf-art.wf-science {background-image:url(writing-science.svg);background-size:1000% 600%}
 .wf-art.wf-glyph {background:none;display:grid;place-items:center;color:var(--wf-tint);font-size:1.6em}
 .wf-filters {margin:13px 0 0;border-bottom:1px solid var(--wf-hair);justify-content:space-between;gap:8px}
 #wf-filter {gap:4px;flex-wrap:nowrap}
